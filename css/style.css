@@ -385,3 +385,13 @@ body.is-fs .fs-ico{transform:scale(.72)}
   body.idle .hud{transform:translate(-50%,20px) scale(.82)}
   .dots{display:none}
 }
+
+/* Botão de música */
+.music-ico{position:relative;width:16px;height:18px}
+.music-ico::before{content:"";position:absolute;left:3px;top:1px;width:11px;height:12px;border:solid currentColor;border-width:3px 3px 0 3px;border-radius:2px 2px 0 0}
+.music-ico::after{content:"";position:absolute;left:-1px;bottom:0;width:7px;height:6px;border-radius:50%;background:currentColor;box-shadow:11px -1px 0 currentColor}
+.nav-btn.music.on{color:var(--orange-hot)}
+.nav-btn.music:not(.on){opacity:.55}
+.nav-btn.music:not(.on) .music-ico{background:linear-gradient(135deg,transparent 45%,currentColor 45% 55%,transparent 55%)}
+.nav-btn.music.on .music-ico{animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-2px)}}

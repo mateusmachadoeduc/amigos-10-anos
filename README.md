@@ -9,6 +9,7 @@ Página estática: HTML + CSS + JavaScript puro, sem dependências externas (as 
 - **Tela cheia:** botão ⤢ na barra de baixo ou tecla **F**
 - **Modo automático:** botão **Auto** ou tecla **A**. Cada slide fica 14 s na tela, e o modo espera o áudio terminar antes de passar
 - **Ir direto para um slide:** bolinhas na barra, ou endereço com `#número` (ex.: `index.html#14`)
+- **Música de fundo:** começa sozinha no primeiro clique. Para ligar ou desligar, use o botão ♫ ou a tecla **M**. Enquanto a voz da Adriana toca, a música abaixa quase até sumir e volta devagar quando a voz termina
 - A barra de controles some depois de 3 s sem mexer o mouse e volta quando ele se move
 
 A apresentação é montada num palco 16:9 (1600×900) que se ajusta sozinho a qualquer tela: TV, notebook, tablet ou celular.
@@ -28,6 +29,9 @@ index.html          slides (texto de cada slide está aqui)
 css/style.css       visual e animações
 js/main.js          navegação, ajuste de tela, áudio, modo automático
 assets/img/         logos, fotos da equipe (equipe/) e da história (historia/)
-assets/audio/       mensagem da Adriana (partes 1 a 6 e completa)
+assets/audio/       mensagem da Adriana (partes 1 a 6 e completa) e trilha.mp3
 assets/fonts/       Fraunces e Nunito Sans (licença OFL)
 ```
+
+## Trilha sonora
+`assets/audio/trilha.mp3` é uma composição original feita para esta apresentação (piano e acordes suaves em Fá maior, 66 bpm, loop de cerca de 2 minutos). Ela foi gerada por código, não usa nenhuma gravação de terceiros e não tem direitos autorais de outras pessoas.

@@ -14,6 +14,8 @@
   const autoBtn = document.getElementById('autoBtn');
   const player = document.getElementById('player');
   const rotateTip = document.getElementById('rotateTip');
+  const music = document.getElementById('music');
+  const musicBtn = document.getElementById('musicBtn');
   let current = -1, autoOn = false, autoTimer = null, countTimers = [];
 
   /* ---------- Fotos da equipe ---------- */
@@ -105,6 +107,54 @@
     });
   }
 
+  /* ---------- Música de fundo ---------- */
+  const MUSIC_VOL = 0.32;      // volume normal
+  const DUCK_VOL = 0.05;       // volume enquanto a voz da Adriana toca
+  let musicOn = true, musicStarted = false, fadeRaf = null;
+  // Em alguns aparelhos (iPhone) o volume não pode ser alterado por código: aí a música pausa durante a voz
+  const canSetVolume = (() => { try { music.volume = 0.5; const ok = music.volume === 0.5; music.volume = 1; return ok; } catch { return false; } })();
+  function fadeMusic(to, ms = 700) {
+    cancelAnimationFrame(fadeRaf);
+    if (!canSetVolume) return;
+    const from = music.volume, t0 = performance.now();
+    const step = now => {
+      const p = Math.min(1, (now - t0) / ms);
+      music.volume = from + (to - from) * p;
+      if (p < 1) fadeRaf = requestAnimationFrame(step);
+    };
+    fadeRaf = requestAnimationFrame(step);
+  }
+  const voicePlaying = () => !player.paused && !player.ended;
+  function startMusic() {
+    if (!musicOn) return;
+    if (canSetVolume) music.volume = 0;
+    music.play().then(() => {
+      musicStarted = true;
+      if (voicePlaying()) { if (!canSetVolume) music.pause(); else fadeMusic(DUCK_VOL); }
+      else fadeMusic(MUSIC_VOL, 2500);
+    }).catch(() => {});
+    musicBtn.classList.add('on');
+  }
+  function setMusic(on) {
+    musicOn = on;
+    musicBtn.classList.toggle('on', on);
+    musicBtn.title = on ? 'Desligar música (M)' : 'Ligar música (M)';
+    if (on) startMusic();
+    else { fadeMusic(0, 500); setTimeout(() => { if (!musicOn) music.pause(); }, 520); }
+  }
+  musicBtn.classList.add('on');
+  musicBtn.addEventListener('click', e => { e.stopPropagation(); setMusic(!musicOn); });
+  // O navegador só deixa tocar som depois da primeira interação
+  const firstTouch = () => { if (!musicStarted) startMusic(); };
+  ['click', 'keydown', 'touchend'].forEach(ev => document.addEventListener(ev, firstTouch, { once: true, capture: true }));
+  function duck(on) {
+    if (!musicOn || !musicStarted) return;
+    if (!canSetVolume) { on ? music.pause() : music.play().catch(() => {}); return; }
+    fadeMusic(on ? DUCK_VOL : MUSIC_VOL, on ? 500 : 1500);
+  }
+  player.addEventListener('play', () => duck(true));
+  player.addEventListener('pause', () => duck(false));
+
   /* ---------- Áudio ---------- */
   let audioBtn = null;
   function stopAudio() {
@@ -123,6 +173,7 @@
     });
   });
   player.addEventListener('ended', () => {
+    duck(false);
     if (audioBtn) audioBtn.classList.remove('playing');
     audioBtn = null;
     if (autoOn) scheduleAuto(2500);
@@ -166,6 +217,7 @@
       case 'End': go(slides.length - 1); break;
       case 'f': case 'F': toggleFs(); break;
       case 'a': case 'A': toggleAuto(); break;
+      case 'm': case 'M': setMusic(!musicOn); break;
     }
   });
 

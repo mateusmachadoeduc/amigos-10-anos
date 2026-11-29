@@ -335,11 +335,13 @@
   <button class="nav-btn" id="nextBtn" aria-label="Próximo slide">›</button>
   <span class="counter" id="counter">1 / 21</span>
   <span class="sep"></span>
+  <button class="nav-btn music" id="musicBtn" aria-label="Música de fundo" title="Música de fundo (M)"><span class="music-ico"></span></button>
   <button class="nav-btn auto" id="autoBtn" aria-label="Passar slides automaticamente" title="Modo automático (A)"><span class="auto-ico"></span><span class="auto-lbl">Auto</span></button>
   <button class="nav-btn fs" id="fsBtn" aria-label="Tela cheia" title="Tela cheia (F)"><span class="fs-ico"></span></button>
 </div>
 <div class="progress" aria-hidden="true"><span id="progress"></span></div>
 <audio id="player" preload="none"></audio>
+<audio id="music" src="assets/audio/trilha.mp3" preload="auto" loop></audio>
 <div class="rotate-tip" id="rotateTip">Gire o celular para ver em tela maior ↻</div>
 
 <script src="js/main.js"></script>
