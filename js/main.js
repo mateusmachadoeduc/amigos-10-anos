@@ -18,17 +18,18 @@
 
   /* ---------- Fotos da equipe ---------- */
   const team = Array.from({ length: 20 }, (_, i) => `assets/img/equipe/${String(i + 1).padStart(2, '0')}.jpg`);
-  const teamAll = [...team, 'assets/img/historia/adriana.jpg', 'assets/img/historia/marcelo.jpg'];
+  const families = ['assets/img/historia/familia-1.jpg', 'assets/img/historia/familia-2.jpg'];
+  const teamAll = [...team, ...families, 'assets/img/historia/adriana.jpg', 'assets/img/historia/marcelo.jpg'];
   const grid = document.getElementById('teamGrid');
   teamAll.forEach((src, i) => {
     const c = document.createElement('div');
-    c.className = 'team-card';
+    c.className = 'team-card' + (families.includes(src) ? ' family' : '');
     c.style.setProperty('--d', (0.45 + i * 0.07).toFixed(2) + 's');
     c.innerHTML = `<img src="${src}" alt="Integrante da equipe @migos" loading="lazy">`;
     grid.appendChild(c);
   });
   const marquee = document.getElementById('marquee');
-  [...team, ...team].forEach(src => {
+  [...team, ...families, ...team, ...families].forEach(src => {
     const im = document.createElement('img'); im.src = src; im.alt = ''; im.loading = 'lazy';
     marquee.appendChild(im);
   });

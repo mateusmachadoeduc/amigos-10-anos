@@ -273,16 +273,17 @@ h3{font-size:34px}
 @keyframes stars-fill{to{width:calc(var(--rate)/5*100%)}}
 
 /* ---------- 14 · Equipe ---------- */
-.s-team{padding:60px 110px;justify-content:flex-start;gap:28px}
+.s-team{padding:56px 100px;justify-content:flex-start;gap:28px}
 .team-head{display:flex;align-items:baseline;justify-content:space-between;gap:30px}
 .team-head h2{font-size:56px}
 .team-grid{display:flex;flex-wrap:wrap;justify-content:center;gap:16px}
-.team-card{width:156px;height:208px;border-radius:14px;overflow:hidden;position:relative;background:var(--ink-2);
+.team-card{width:140px;height:186px;border-radius:14px;overflow:hidden;position:relative;background:var(--ink-2);
   opacity:0;transform:translateY(30px) scale(.9);transition:opacity .6s ease, transform .7s cubic-bezier(.2,.8,.2,1)}
 .team-card img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:transform .5s}
 .team-card::after{content:"";position:absolute;inset:0;border-radius:14px;box-shadow:inset 0 0 0 2px rgba(246,166,35,.35)}
 .slide.active .team-card{opacity:1;transform:none;transition-delay:var(--d)}
 .team-card:hover img{transform:scale(1.08)}
+.team-card.family img{object-position:50% 45%}
 
 /* ---------- 15 · Nomes ---------- */
 .s-names{align-items:center;gap:30px}
